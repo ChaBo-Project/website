@@ -1,0 +1,1817 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Reusable microservices and documentation for the ChaBo chatbot ecosystem.">
+      
+      
+      
+        <link rel="canonical" href="https://chabo-project.github.io/docs/tutorials/build-rag-microservice-from-dsc/">
+      
+      
+        <link rel="prev" href="../../architecture/service-model/">
+      
+      
+        <link rel="next" href="../../guidelines/microservice-documentation/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+    
+    
+      
+        <title>Build a RAG Microservice from DSC Code - ChaBo Microservices</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.6f8fc17f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#build-a-rag-microservice-from-the-dsc-chabo-code" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ChaBo Microservices" class="md-header__button md-logo" aria-label="ChaBo Microservices" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ChaBo Microservices
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Build a RAG Microservice from DSC Code
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ChaBo-Project/chabo-microservices" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ChaBo-Project/chabo-microservices
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ChaBo Microservices" class="md-nav__button md-logo" aria-label="ChaBo Microservices" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ChaBo Microservices
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ChaBo-Project/chabo-microservices" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ChaBo-Project/chabo-microservices
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://chabo-project.github.io/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ChaBo Website
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Architecture
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/service-model/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Model
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Tutorials
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Build a RAG Microservice from DSC Code
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Build a RAG Microservice from DSC Code
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-baseline-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      What This Baseline Contains
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#target-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Target Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repository-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      Repository Layout
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration Model
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paramscfg" class="md-nav__link">
+    <span class="md-ellipsis">
+      params.cfg
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compose-env-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Compose .env Files
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-development-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Local Development Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Local Development Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-clone-and-select-the-development-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Clone and select the development branch
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-create-local-environment-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Create local environment files
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-start-the-self-hosted-local-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Start the self-hosted local stack
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-import-rag-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Import RAG data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-check-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Check the API
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-new-rag-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building a New RAG Implementation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building a New RAG Implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data Shape
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      Metadata Filters
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pulling-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pulling Updates
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docker-compose-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      Docker Compose Management
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Docker Compose Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      Local stack
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uat-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      UAT stack
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-a-running-uat-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Updating a Running UAT Deployment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-create-a-separate-demo-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      When to Create a Separate Demo Repository
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      Common Problems
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-definition-of-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      Minimal Definition of Done
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guidelines/microservice-documentation/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Microservice Guidelines
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Services
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Services
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/embedding/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Embedding Service
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Channels
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Channels
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../channels/whatsapp/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WhatsApp Channel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../channels/whatsapp-meta-setup/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WhatsApp Meta Setup Research
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../channels/speech/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Speech Channel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Deployment
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Deployment
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/uat/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    UAT Deployment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contributing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-baseline-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      What This Baseline Contains
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#target-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Target Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repository-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      Repository Layout
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      Configuration Model
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paramscfg" class="md-nav__link">
+    <span class="md-ellipsis">
+      params.cfg
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compose-env-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Compose .env Files
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-development-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Local Development Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Local Development Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-clone-and-select-the-development-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Clone and select the development branch
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-create-local-environment-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Create local environment files
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-start-the-self-hosted-local-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Start the self-hosted local stack
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-import-rag-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Import RAG data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-check-the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Check the API
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-new-rag-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building a New RAG Implementation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building a New RAG Implementation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      Data Shape
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      Metadata Filters
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pulling-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pulling Updates
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docker-compose-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      Docker Compose Management
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Docker Compose Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#local-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      Local stack
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uat-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      UAT stack
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-a-running-uat-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Updating a Running UAT Deployment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-create-a-separate-demo-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      When to Create a Separate Demo Repository
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      Common Problems
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-definition-of-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      Minimal Definition of Done
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="build-a-rag-microservice-from-the-dsc-chabo-code">Build a RAG Microservice from the DSC ChaBo Code</h1>
+<p>Related issue: <a href="https://github.com/ChaBo-Project/chabo-microservices/issues/24">#24 Document how to build a RAG microservice from the existing DSC chabo codes</a></p>
+<p>This guide explains how the current DSC ChaBo codebase can be turned into a
+repeatable RAG microservice setup. It focuses on the parts that matter when
+creating a new ChaBo implementation from this baseline: runtime services,
+configuration, data import, update flow, and Docker Compose operations.</p>
+<h2 id="what-this-baseline-contains">What This Baseline Contains</h2>
+<p>The current baseline is a FastAPI RAG orchestrator packaged as the <code>chabo</code>
+service. It is not only a demo chatbot; it is the working reference for a
+RAG-backed ChaBo implementation.</p>
+<p>The baseline includes:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Current implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API runtime</td>
+<td>FastAPI app in <code>src/main.py</code>.</td>
+</tr>
+<tr>
+<td>RAG workflow</td>
+<td>LangGraph workflow in <code>src/components/orchestration/</code>.</td>
+</tr>
+<tr>
+<td>Retriever</td>
+<td>Qdrant-backed retriever in <code>src/components/retriever/</code>.</td>
+</tr>
+<tr>
+<td>Embedding and reranking</td>
+<td>Hugging Face TEI endpoints, local by default in Docker Compose.</td>
+</tr>
+<tr>
+<td>Generator</td>
+<td>Configurable provider in <code>src/components/generator/</code>, currently Hugging Face Router by default.</td>
+</tr>
+<tr>
+<td>Data import</td>
+<td>RAG-Multi-Corpus importer and parquet uploader under <code>src/components/ingestor/</code>.</td>
+</tr>
+<tr>
+<td>Channels</td>
+<td>Optional speech and WhatsApp channel microservices under <code>services/</code>.</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Local and UAT Docker Compose files under <code>docker-compose/</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="target-architecture">Target Architecture</h2>
+<p>For a normal RAG chatbot implementation, run these services:</p>
+<div class="highlight"><pre><span></span><code>User / Channel
+  -&gt; ChaBo orchestrator API
+  -&gt; TEI embedding service
+  -&gt; Qdrant vector database
+  -&gt; TEI reranker service
+  -&gt; LLM provider
+  -&gt; ChaBo response
+</code></pre></div>
+<p>Optional channels, such as WhatsApp or speech, sit in front of the orchestrator:</p>
+<div class="highlight"><pre><span></span><code>WhatsApp or speech channel
+  -&gt; normalized channel event
+  -&gt; ChaBo orchestrator
+  -&gt; RAG answer
+  -&gt; channel response
+</code></pre></div>
+<h2 id="repository-layout">Repository Layout</h2>
+<p>The most important paths are:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/main.py</code></td>
+<td>Starts the ChaBo orchestrator API.</td>
+</tr>
+<tr>
+<td><code>params.cfg</code></td>
+<td>Main RAG configuration: endpoints, Qdrant collection, retrieval, generator, metadata filters, and chunking.</td>
+</tr>
+<tr>
+<td><code>docker-compose/docker-compose.yml</code></td>
+<td>Local development stack.</td>
+</tr>
+<tr>
+<td><code>docker-compose/docker-compose.uat.yml</code></td>
+<td>UAT stack using prebuilt images.</td>
+</tr>
+<tr>
+<td><code>docker-compose/.env.example</code></td>
+<td>Local environment template.</td>
+</tr>
+<tr>
+<td><code>docker-compose/.env.uat.example</code></td>
+<td>UAT environment template.</td>
+</tr>
+<tr>
+<td><code>scripts/deploy_uat.sh</code></td>
+<td>Builds/pushes the backend image and deploys the UAT compose files.</td>
+</tr>
+<tr>
+<td><code>src/components/ingestor/import_rag_multi_corpus.py</code></td>
+<td>Imports the bundled RAG-Multi-Corpus JSON chunks into Qdrant using TEI embeddings.</td>
+</tr>
+<tr>
+<td><code>src/components/ingestor/upload_parquet.py</code></td>
+<td>Imports a parquet dataset with precomputed vectors.</td>
+</tr>
+<tr>
+<td><code>services/speech-channel/</code></td>
+<td>Optional speech channel microservice.</td>
+</tr>
+<tr>
+<td><code>services/whatsapp-channel/</code></td>
+<td>Optional WhatsApp channel microservice.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="configuration-model">Configuration Model</h2>
+<p>ChaBo uses two configuration layers.</p>
+<h3 id="paramscfg"><code>params.cfg</code></h3>
+<p><code>params.cfg</code> controls application behavior inside the backend image:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[hf_endpoints]</span>
+<span class="na">embedding_endpoint_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">http://tei-embedding:80</span>
+<span class="na">reranker_endpoint_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">http://tei-reranker:80</span>
+
+<span class="k">[qdrant]</span>
+<span class="na">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">native</span>
+<span class="na">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">http://qdrant:6333</span>
+<span class="na">collection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">rag_multi_corpus</span>
+
+<span class="k">[retrieval]</span>
+<span class="na">initial_k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">20</span>
+<span class="na">final_k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5</span>
+
+<span class="k">[generator]</span>
+<span class="na">PROVIDER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">huggingface_router</span>
+<span class="na">MODEL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">deepseek-ai/DeepSeek-V4-Flash:deepinfra</span>
+<span class="na">OPENAI_BASE_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">https://router.huggingface.co/v1</span>
+
+<span class="k">[metadata_filters]</span>
+<span class="na">filterable_fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">enterprise_name:list</span>
+</code></pre></div>
+<p>Change <code>params.cfg</code> when a new implementation needs:</p>
+<ul>
+<li>A different Qdrant collection name.</li>
+<li>Different embedding or reranker endpoints.</li>
+<li>Different retrieval depth.</li>
+<li>A different LLM provider or model.</li>
+<li>Different metadata fields for filtering and citations.</li>
+<li>Different chunking settings.</li>
+</ul>
+<h3 id="compose-env-files">Compose <code>.env</code> Files</h3>
+<p>Compose environment files hold deployment values and secrets:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker-compose/.env</code></td>
+<td>Local development secrets and profile settings.</td>
+</tr>
+<tr>
+<td><code>docker-compose/.env.uat</code></td>
+<td>UAT runtime secrets and image tags.</td>
+</tr>
+</tbody>
+</table>
+<p>Create the local file from the template:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>docker-compose/.env.example<span class="w"> </span>docker-compose/.env
+</code></pre></div>
+<p>Create the UAT file on the server from the template:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>docker-compose/.env.uat.example<span class="w"> </span>docker-compose/.env.uat
+</code></pre></div>
+<p>Do not commit <code>.env</code>, <code>.env.uat</code>, tokens, or app secrets.</p>
+<h2 id="local-development-setup">Local Development Setup</h2>
+<p>Use this path when adapting the DSC baseline into a new RAG microservice.</p>
+<h3 id="1-clone-and-select-the-development-branch">1. Clone and select the development branch</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ChaBo-Project/chabo-microservices.git
+<span class="nb">cd</span><span class="w"> </span>chabo-microservices
+git<span class="w"> </span>checkout<span class="w"> </span>development
+</code></pre></div>
+<h3 id="2-create-local-environment-files">2. Create local environment files</h3>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>docker-compose/.env.example<span class="w"> </span>docker-compose/.env
+cp<span class="w"> </span>docker-compose/chatui.env.local.template<span class="w"> </span>docker-compose/chatui.env.local
+</code></pre></div>
+<p>Set at minimum:</p>
+<div class="highlight"><pre><span></span><code><span class="na">HF_TOKEN</span><span class="o">=</span><span class="s">...</span>
+<span class="na">QDRANT_API_KEY</span><span class="o">=</span>
+<span class="na">COMPOSE_PROFILES</span><span class="o">=</span><span class="s">local,infra</span>
+<span class="na">TEI_EMBEDDING_MODEL</span><span class="o">=</span><span class="s">BAAI/bge-base-en-v1.5</span>
+<span class="na">TEI_RERANKER_MODEL</span><span class="o">=</span><span class="s">cross-encoder/ms-marco-MiniLM-L-6-v2</span>
+</code></pre></div>
+<p>Leave <code>QDRANT_API_KEY</code> empty for the local unsecured Qdrant service.</p>
+<h3 id="3-start-the-self-hosted-local-stack">3. Start the self-hosted local stack</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--profile<span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--profile<span class="w"> </span>infra<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+</code></pre></div>
+<p>This starts:</p>
+<ul>
+<li><code>chabo</code> on <code>http://localhost:7860</code></li>
+<li>ChatUI on <code>http://localhost:3000</code></li>
+<li>Qdrant on <code>http://localhost:6333</code></li>
+<li>TEI embedding on <code>http://localhost:8081</code></li>
+<li>TEI reranker on <code>http://localhost:8082</code></li>
+</ul>
+<p>If you use a remote Qdrant instead, update <code>params.cfg [qdrant]</code> and omit the
+<code>infra</code> profile:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--profile<span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+</code></pre></div>
+<h3 id="4-import-rag-data">4. Import RAG data</h3>
+<p>The current DSC baseline uses RAG-Multi-Corpus chunks under:</p>
+<div class="highlight"><pre><span></span><code>data/rag_multi_corpus/parsed-chunks-less-tokens/
+</code></pre></div>
+<p>Import them with:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">exec</span><span class="w"> </span>chabo<span class="w"> </span>python<span class="w"> </span>src/components/ingestor/import_rag_multi_corpus.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--collection<span class="w"> </span>rag_multi_corpus<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--qdrant-url<span class="w"> </span>http://qdrant:6333<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--embedding-url<span class="w"> </span>http://tei-embedding:80<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--batch-size<span class="w"> </span><span class="m">32</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--recreate
+</code></pre></div>
+<p>The importer:</p>
+<ul>
+<li>Reads <code>*_optimised_prompt_chunks.json</code> files.</li>
+<li>Infers an <code>enterprise_name</code> from the filename prefix.</li>
+<li>Embeds chunk text with TEI.</li>
+<li>Creates a Qdrant collection with the correct vector size.</li>
+<li>Stores payloads as <code>{ "text": "...", "metadata": {...} }</code>.</li>
+</ul>
+<p>For a different dataset, either adapt <code>import_rag_multi_corpus.py</code> or create a
+new importer that produces the same Qdrant payload shape.</p>
+<h3 id="5-check-the-api">5. Check the API</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:7860/health
+</code></pre></div>
+<p>Open:</p>
+<div class="highlight"><pre><span></span><code>http://localhost:7860/docs
+</code></pre></div>
+<p>Useful endpoints:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health</code></td>
+<td>Runtime health check.</td>
+</tr>
+<tr>
+<td><code>/chatfed-ui-stream/invoke</code></td>
+<td>LangServe endpoint used by ChatUI and channel services.</td>
+</tr>
+<tr>
+<td><code>/v1/speech/*</code></td>
+<td>Built-in speech endpoints on the orchestrator.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="building-a-new-rag-implementation">Building a New RAG Implementation</h2>
+<p>To create a new RAG implementation from the DSC baseline:</p>
+<ol>
+<li>Choose the dataset and target domain.</li>
+<li>Decide whether the implementation belongs in this repo or in a demo/application repo.</li>
+<li>Create or adapt an importer for the dataset.</li>
+<li>Configure the Qdrant collection in <code>params.cfg</code>.</li>
+<li>Configure metadata fields and filter values.</li>
+<li>Choose embedding and reranking models.</li>
+<li>Choose the generator provider and model.</li>
+<li>Run locally with Docker Compose.</li>
+<li>Import data into Qdrant.</li>
+<li>Test retrieval and answer quality.</li>
+<li>Build and deploy an image to UAT.</li>
+</ol>
+<h3 id="data-shape">Data Shape</h3>
+<p>ChaBo expects each Qdrant point payload to contain:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;text&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;chunk text&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;metadata&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;enterprise_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aventro Motors&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;filename&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example.md&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;document_source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Aventro Motors&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;chunk_index&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The <code>text</code> field is used for context. The <code>metadata</code> object is used for
+citations, titles, and optional metadata filters.</p>
+<h3 id="metadata-filters">Metadata Filters</h3>
+<p>If <code>params.cfg</code> contains:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[metadata_filters]</span>
+<span class="na">filterable_fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">enterprise_name:list</span>
+</code></pre></div>
+<p>then <code>src/components/retriever/filters.py</code> must define allowed values for
+<code>enterprise_name</code>. ChaBo validates this at startup. If a field is declared in
+<code>params.cfg</code> but missing from <code>filters.py</code>, the service will refuse to start.</p>
+<p>Use metadata filters only for fields that are stable, useful to users, and
+actually present in the Qdrant payload.</p>
+<h2 id="pulling-updates">Pulling Updates</h2>
+<p>Use <code>development</code> as the UAT baseline branch.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>development
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>development
+</code></pre></div>
+<p>If the remote is named <code>microservices</code> locally:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>fetch<span class="w"> </span>microservices
+git<span class="w"> </span>checkout<span class="w"> </span>development
+git<span class="w"> </span>merge<span class="w"> </span>--ff-only<span class="w"> </span>microservices/development
+</code></pre></div>
+<p>Feature work should happen on issue-linked branches:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>docs/example-issue-24
+</code></pre></div>
+<p>After review, merge PRs into <code>development</code>. UAT should pull or deploy from
+<code>development</code>, not from short-lived feature branches.</p>
+<h2 id="docker-compose-management">Docker Compose Management</h2>
+<h3 id="local-stack">Local stack</h3>
+<p>Start:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--profile<span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--profile<span class="w"> </span>infra<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+</code></pre></div>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ps
+</code></pre></div>
+<p>Logs:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>logs<span class="w"> </span>-f<span class="w"> </span>chabo
+</code></pre></div>
+<p>Stop:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>down
+</code></pre></div>
+<h3 id="uat-stack">UAT stack</h3>
+<p>The UAT stack uses prebuilt images. The main file is:</p>
+<div class="highlight"><pre><span></span><code>docker-compose/docker-compose.uat.yml
+</code></pre></div>
+<p>Required UAT values:</p>
+<div class="highlight"><pre><span></span><code><span class="na">COMPOSE_PROJECT_NAME</span><span class="o">=</span><span class="s">chabo-uat</span>
+<span class="na">CHABO_IMAGE</span><span class="o">=</span><span class="s">...</span>
+<span class="na">HF_TOKEN</span><span class="o">=</span><span class="s">...</span>
+<span class="na">TEI_EMBEDDING_MODEL</span><span class="o">=</span><span class="s">BAAI/bge-base-en-v1.5</span>
+<span class="na">TEI_RERANKER_MODEL</span><span class="o">=</span><span class="s">cross-encoder/ms-marco-MiniLM-L-6-v2</span>
+<span class="na">GENERATOR_PROVIDER</span><span class="o">=</span><span class="s">huggingface_router</span>
+<span class="na">GENERATOR_MODEL</span><span class="o">=</span><span class="s">deepseek-ai/DeepSeek-V4-Flash:deepinfra</span>
+<span class="na">GENERATOR_OPENAI_BASE_URL</span><span class="o">=</span><span class="s">https://router.huggingface.co/v1</span>
+<span class="na">IMPORT_RAG_MULTI_CORPUS</span><span class="o">=</span><span class="s">true</span>
+</code></pre></div>
+<p>Deploy using:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">CHABO_IMAGE</span><span class="o">=</span>registry.example.com/chabo/chabo:uat<span class="w"> </span><span class="se">\</span>
+<span class="nv">UAT_HOST</span><span class="o">=</span>uat.example.com<span class="w"> </span><span class="se">\</span>
+<span class="nv">UAT_USER</span><span class="o">=</span>joel<span class="w"> </span><span class="se">\</span>
+<span class="nv">UAT_SSH_PORT</span><span class="o">=</span><span class="m">5050</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">UAT_APP_DIR</span><span class="o">=</span>/home/joel/chabo<span class="w"> </span><span class="se">\</span>
+scripts/deploy_uat.sh
+</code></pre></div>
+<p>The script:</p>
+<ol>
+<li>Builds the backend image.</li>
+<li>Pushes the image to the configured registry.</li>
+<li>Uploads UAT compose files.</li>
+<li>Updates <code>CHABO_IMAGE</code> in the remote <code>.env.uat</code>.</li>
+<li>Runs <code>docker compose pull</code> and <code>docker compose up -d</code>.</li>
+<li>Waits for <code>/health</code>.</li>
+<li>Imports RAG-Multi-Corpus if the collection is empty and <code>IMPORT_RAG_MULTI_CORPUS=true</code>.</li>
+</ol>
+<p>Set <code>IMPORT_RAG_MULTI_CORPUS=false</code> after data is already loaded and you only
+want to deploy code updates.</p>
+<h2 id="updating-a-running-uat-deployment">Updating a Running UAT Deployment</h2>
+<p>Use this flow for normal code changes:</p>
+<ol>
+<li>Merge the PR into <code>development</code>.</li>
+<li>Build and push a new backend image.</li>
+<li>Deploy the image with <code>scripts/deploy_uat.sh</code>.</li>
+<li>Confirm health:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>https://chabo.giz.huzalabs.com/health
+</code></pre></div>
+<ol>
+<li>Check logs on the UAT server:</li>
+</ol>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-file<span class="w"> </span>docker-compose/.env.uat<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>docker-compose/docker-compose.uat.yml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>logs<span class="w"> </span>-f<span class="w"> </span>chabo
+</code></pre></div>
+<p>Use this flow for data changes:</p>
+<ol>
+<li>Add or update dataset files.</li>
+<li>Rebuild the backend image if the data is bundled in the image.</li>
+<li>Set <code>IMPORT_RAG_MULTI_CORPUS=true</code> for a first import or empty collection.</li>
+<li>For a forced rebuild of the collection, run the importer manually with
+   <code>--recreate</code>.</li>
+</ol>
+<h2 id="when-to-create-a-separate-demo-repository">When to Create a Separate Demo Repository</h2>
+<p>The microservices repository should hold reusable services and shared docs. A
+domain-specific dummy chatbot should move to a demo/application repo when it
+contains:</p>
+<ul>
+<li>Domain-specific data.</li>
+<li>Domain-specific prompts or UI copy.</li>
+<li>Demo-only Docker Compose wiring.</li>
+<li>A complete example bot that consumes reusable ChaBo microservices.</li>
+</ul>
+<p>For example, a future <code>chabo-demo/example-bot</code> can contain:</p>
+<ul>
+<li>The example orchestrator configuration.</li>
+<li>Demo dataset import scripts.</li>
+<li>Demo compose file that pulls reusable microservice images.</li>
+<li>Demo instructions for ChatUI, WhatsApp, and speech channels.</li>
+</ul>
+<p>Keep reusable code, shared channel services, generic API standards, and shared
+deployment patterns in <code>chabo-microservices</code>.</p>
+<h2 id="common-problems">Common Problems</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend starts but answers without context</td>
+<td>Qdrant collection is empty or collection name is wrong.</td>
+<td>Check <code>params.cfg [qdrant] collection</code> and run the importer.</td>
+</tr>
+<tr>
+<td>Qdrant search fails because of vector size</td>
+<td>Collection was created with a different embedding model.</td>
+<td>Recreate the collection with embeddings from the intended model.</td>
+</tr>
+<tr>
+<td>Service fails at startup with metadata filter error</td>
+<td><code>filterable_fields</code> and <code>filters.py</code> do not match.</td>
+<td>Add allowed values in <code>src/components/retriever/filters.py</code> or remove the field from <code>params.cfg</code>.</td>
+</tr>
+<tr>
+<td>TEI containers stay unhealthy</td>
+<td>Model download is still running, token is missing, or architecture is unsupported.</td>
+<td>Check TEI logs and <code>HF_TOKEN</code>; first startup can take several minutes.</td>
+</tr>
+<tr>
+<td>UAT deploy updates code but data remains old</td>
+<td>Existing Qdrant volume was reused.</td>
+<td>Run importer manually with <code>--recreate</code> if a full data refresh is intended.</td>
+</tr>
+<tr>
+<td>ChatUI returns origin or cookie errors on HTTP</td>
+<td>SvelteKit origin/cookie settings are too strict for non-HTTPS.</td>
+<td>Set <code>UI_ORIGIN</code> and allow insecure cookies only for non-HTTPS test deployments.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="minimal-definition-of-done">Minimal Definition of Done</h2>
+<p>A new RAG microservice implementation is ready for review when:</p>
+<ul>
+<li>It runs locally with Docker Compose.</li>
+<li><code>/health</code> returns healthy.</li>
+<li>Qdrant contains the expected collection and point count.</li>
+<li>A representative question returns cited context from the intended dataset.</li>
+<li>Metadata filters either work or are intentionally disabled.</li>
+<li>Runtime secrets live in <code>.env</code> or server secret storage, not in Git.</li>
+<li>UAT deploy instructions and environment values are documented.</li>
+<li>Any domain-specific demo assets are clearly separated from reusable
+  microservice code.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "content.code.copy"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+      
+    
+  </body>
+</html>

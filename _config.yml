@@ -7,11 +7,11 @@
 title: ChaBo
 description: RAG based chatbots framework, Built to Be Owned
 url: "https://chabo-project.github.io"
-baseurl: "/chabo"
+baseurl: ""
 
 # ── Links ────────────────────────────────────────────────────
-github_repo: "https://github.com/chabo-project/chabo"
-readme_url:  "https://github.com/chabo-project/chabo/blob/main/README.md"
+github_repo: "https://github.com/ChaBo-Project/chabo-microservices"
+readme_url:  "/docs/"
 
 # ── Hero section ─────────────────────────────────────────────
 hero:
