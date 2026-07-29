@@ -1,6 +1,6 @@
-# Editing the ChaBo website — no HTML needed
+# Editing the ChaBo website
 
-The entire website content lives in one file: `_config.yml`
+The landing page content lives in one file: `_config.yml`
 
 Open it in any text editor (even Notepad works).
 You'll see clearly labelled sections. Just change the text and save.
@@ -33,11 +33,11 @@ The `>` symbol just means "this is a long paragraph". Keep it there, just change
 
 ---
 
-## Changing links
+## Changing landing page links
 
 ```yaml
-github_repo: "https://github.com/chabo-project/chabo"   ← your repo URL
-readme_url:  "https://github.com/chabo-project/chabo/blob/main/README.md"
+github_repo: "https://github.com/ChaBo-Project/chabo-microservices"
+readme_url:  "/docs/"
 ```
 
 Just replace the URLs inside the quotes.
@@ -87,7 +87,21 @@ Find `usecases:` and copy-paste:
 1. Save `_config.yml`
 2. Commit and push to GitHub
 3. Wait ~30 seconds
-4. Your site at `https://chabo-project.github.io/chabo/` updates automatically
+4. Your site at `https://chabo-project.github.io/` updates automatically
+
+## Editing the technical docs
+
+The technical documentation source lives in `_mkdocs/`.
+
+After editing files under `_mkdocs/`, rebuild the generated `/docs/` website:
+
+```bash
+python3 -m pip install -r _mkdocs/requirements.txt
+mkdocs build --strict --clean
+```
+
+Commit both the source changes in `_mkdocs/` and the generated changes in
+`docs/`.
 
 ---
 
@@ -97,4 +111,5 @@ Find `usecases:` and copy-paste:
 - Make sure quotes are in pairs: `"like this"` not `"like this`
 - Never use Tab — only spaces for indentation
 
-Still stuck? Just paste the broken section into Claude and ask what's wrong.
+Still stuck? Ask a teammate to review the changed section and the MkDocs build
+output.

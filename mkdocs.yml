@@ -1,0 +1,41 @@
+site_name: ChaBo Microservices
+site_description: Reusable microservices and documentation for the ChaBo chatbot ecosystem.
+site_url: https://chabo-project.github.io/docs/
+docs_dir: _mkdocs
+site_dir: docs
+repo_url: https://github.com/ChaBo-Project/chabo-microservices
+repo_name: ChaBo-Project/chabo-microservices
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - ChaBo Website: https://chabo-project.github.io/
+  - Architecture:
+      - Ecosystem Overview: architecture/index.md
+      - Service Model: architecture/service-model.md
+  - Tutorials:
+      - Build a RAG Microservice from DSC Code: tutorials/build-rag-microservice-from-dsc.md
+  - Microservice Guidelines: guidelines/microservice-documentation.md
+  - Services:
+      - Embedding Service: services/embedding.md
+  - Channels:
+      - WhatsApp Channel: channels/whatsapp.md
+      - WhatsApp Meta Setup Research: channels/whatsapp-meta-setup.md
+      - Speech Channel: channels/speech.md
+  - Deployment:
+      - UAT Deployment: deployment/uat.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences

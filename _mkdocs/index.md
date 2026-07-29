@@ -8,9 +8,9 @@ build, operate, and contribute back to the ecosystem.
 
 ## Website Relationship
 
-The existing ChaBo website remains available as the public landing page:
+The ChaBo website is available as the public landing page:
 
-[https://chabo-project.github.io/chabo/](https://chabo-project.github.io/chabo/)
+[https://chabo-project.github.io/](https://chabo-project.github.io/)
 
 This site is the technical documentation space for reusable microservices,
 integration guidance, deployment notes, and contributor-facing architecture.
