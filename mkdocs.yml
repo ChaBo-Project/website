@@ -1,5 +1,5 @@
-site_name: ChaBo Microservices
-site_description: Reusable microservices and documentation for the ChaBo chatbot ecosystem.
+site_name: ChaBo Documentation
+site_description: Reusable documentation for the ChaBo chatbot ecosystem.
 site_url: https://chabo-project.github.io/docs/
 docs_dir: _mkdocs
 site_dir: docs
@@ -9,6 +9,11 @@ repo_name: ChaBo-Project/chabo-microservices
 theme:
   name: material
   language: en
+  logo: assets/images/chabo-logo.svg
+  favicon: assets/images/chabo-logo.svg
+  palette:
+    primary: white
+    accent: red
   features:
     - navigation.sections
     - navigation.indexes
