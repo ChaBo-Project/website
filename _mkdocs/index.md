@@ -1,4 +1,4 @@
-# ChaBo Microservices
+# ChaBo Documentation
 
 ChaBo is an open chatbot ecosystem built around reusable services, shared
 documentation, and implementation examples.
