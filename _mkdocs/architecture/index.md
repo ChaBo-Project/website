@@ -13,6 +13,11 @@ The core repository provides:
 - Issue tracking.
 - Reusable deployment patterns.
 
+The recommended repository approach is documented in
+[Repository Strategy](repository-strategy.md). In short, ChaBo should use a
+small number of repositories and publish reusable services as Docker images
+with documented API contracts.
+
 ## Implementations
 
 Implementers build chatbot solutions by combining:
