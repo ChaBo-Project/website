@@ -2,46 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://chabo-project.github.io/docs/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/contributing/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/architecture/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
+    </url>
+    <url>
+         <loc>https://chabo-project.github.io/docs/architecture/repository-strategy/</loc>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/architecture/service-model/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/channels/speech/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/channels/whatsapp-meta-setup/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/channels/whatsapp/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
+    </url>
+    <url>
+         <loc>https://chabo-project.github.io/docs/deployment/public-docs/</loc>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/deployment/uat/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/guidelines/microservice-documentation/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/services/embedding/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
     <url>
          <loc>https://chabo-project.github.io/docs/tutorials/build-rag-microservice-from-dsc/</loc>
-         <lastmod>2026-07-29</lastmod>
+         <lastmod>2026-07-31</lastmod>
     </url>
 </urlset>

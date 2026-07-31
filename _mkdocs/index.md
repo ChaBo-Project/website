@@ -28,5 +28,6 @@ integration guidance, deployment notes, and contributor-facing architecture.
 - WhatsApp channel microservice.
 - Speech channel microservice.
 - Management backend specification.
+- Repository strategy for reusable services and implementation projects.
 - Documentation website and microservice documentation standard.
 - UAT deployment and demonstration environment.
