@@ -10,7 +10,7 @@ url: "https://chabo-project.github.io"
 baseurl: ""
 
 # ── Links ────────────────────────────────────────────────────
-github_repo: "https://github.com/ChaBo-Project/chabo-microservices"
+github_repo: "https://github.com/ChaBo-Project/chabo"
 readme_url:  "/docs/"
 
 # ── Hero section ─────────────────────────────────────────────
