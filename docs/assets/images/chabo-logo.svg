@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 328" role="img" aria-labelledby="title desc">
-  <title id="title">ChaBo logo</title>
-  <desc id="desc">ChaBo wordmark with a coral speech bubble as the letter o.</desc>
-  <rect width="344" height="328" fill="#ffffff"/>
-  <text x="28" y="132" fill="#3b3b3b" font-family="Arial Black, Impact, Helvetica, Arial, sans-serif" font-size="156" font-weight="900" letter-spacing="0">Cha</text>
-  <text x="31" y="312" fill="#3b3b3b" font-family="Arial Black, Impact, Helvetica, Arial, sans-serif" font-size="198" font-weight="900" letter-spacing="0">B</text>
-  <path d="M199 202c44 0 80 29 80 64 0 11-4 22-11 31l27 24-43-10c-15 11-33 17-53 17-44 0-80-28-80-63s36-63 80-63Z" fill="#ff6f61"/>
-</svg>
